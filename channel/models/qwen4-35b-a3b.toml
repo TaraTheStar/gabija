@@ -1,0 +1,39 @@
+# Qwen4 35B-A3B, Unsloth dynamic Q6_K_XL, with vision. About 53 GB on disk.
+# The quant is two files; llama-server finds the second from the first.
+
+[[fetch]]
+dir   = "qwen4-35b-a3b"
+repo  = "unsloth/Qwen4-35B-A3B-GGUF"
+# The commit these files are taken at. Without it a box gets whatever the
+# repository holds that day: two boxes on one channel could run different
+# weights, and files renamed there would leave the command below naming one
+# that is gone.
+revision = "3260a77d6f04ad2a5b227b1915b6a1d148140fad"
+gb    = 53
+files = ["UD-Q6_K_XL/*", "mmproj-F16.gguf"]
+
+# The MTP head is inside the model file, so speculative decoding needs no
+# second model. Sampling is the model card's thinking-mode set, since
+# thinking is on unless a client turns it off.
+[[serve]]
+name       = "qwen4-35b-a3b"
+engine     = "vulkan"
+# A little under the 1,048,576 the model was trained for.
+context    = 1000000
+# Condensed at 400,000 tokens: the box reads a long conversation again from
+# the start whenever the model was unloaded in between, which takes minutes.
+compact_at = 40
+command = '''
+llama-server
+-m /models/qwen4-35b-a3b/UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf
+--mmproj /models/qwen4-35b-a3b/mmproj-F16.gguf
+-c ${CONTEXT}
+--cache-type-k q8_0 --cache-type-v q8_0
+-ngl 999 -fa 1
+-sm layer
+--spec-type draft-mtp --spec-draft-n-max 2
+--parallel 1
+--jinja
+--temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0
+--host 127.0.0.1 --port ${PORT}
+'''

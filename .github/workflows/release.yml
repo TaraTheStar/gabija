@@ -1,0 +1,47 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.26.x'
+          check-latest: true
+          cache: true
+
+      - name: make check
+        run: make check
+
+      # The channel is compiled into the binary, so this one artifact is
+      # both the tool and its recommendations. 'gabija update' looks for
+      # exactly these two file names. scripts/verify.sh builds the archive
+      # again with the same script.
+      - name: Build and package
+        run: |
+          ./scripts/package.sh "${GITHUB_REF_NAME}"
+          cd dist
+          sha256sum "gabija_${GITHUB_REF_NAME}_linux_amd64.tar.gz" > checksums.txt
+
+      - name: Create release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            dist/*.tar.gz
+            dist/checksums.txt
+          generate_release_notes: true
+          # A tag with a dash is one made ready for a release, for trying.
+          # Marked so, it is not what 'gabija update' takes for the latest.
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          fail_on_unmatched_files: true

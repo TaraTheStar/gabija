@@ -1,0 +1,7 @@
+# Engines for this box only. A name that the channel also defines replaces
+# the channel's image here, which is how a new build gets tested on one box
+# before it is recommended to everyone. A new name adds an engine for this
+# box's own models to use.
+
+#[vulkan]
+#image = "docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv"

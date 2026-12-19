@@ -1,0 +1,17 @@
+# An engine is a container image that can serve a model. Model files refer to
+# engines by name, so moving every model to a new build is one line here.
+# Only engines that an enabled model uses are pulled.
+#
+#   [NAME]
+#   image  = "registry/repository:tag"
+#   podman = ["--extra", "podman run arguments"]    # optional
+#
+# A tag like 'vulkan-radv' is rebuilt in place upstream. Append the digest
+# ('...:vulkan-radv@sha256:...', shown by 'gabija status') to hold every box
+# on the build that was tested.
+
+[vulkan]
+image = "docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv@sha256:6d0afe3487f281328c2dee1364eca1a70deae46adf31baf6e99ad273b12eaf5d"
+
+[rocm]
+image = "docker.io/kyuz0/amd-strix-halo-toolboxes:rocm-7.2.3@sha256:643a71886e972a3241febd6f5385460a2f52108f37efb92b35dc4b97b0e6f26a"

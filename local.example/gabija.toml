@@ -1,0 +1,118 @@
+# Settings for this box only. Copy this directory to /etc/gabija and
+# uncomment what you want to change; 'gabija update' never touches it.
+#
+# Down to the tables at the end, every line shows what the box does without
+# it, so uncommenting one as it stands changes nothing. Two of them are the
+# channel's to set and say so: once uncommented, they hold the box to the
+# value written here when the channel moves on.
+
+# Which of the channel's model files to use (file names without .toml).
+# Empty means all of them but the optional ones.
+#models = []
+
+# Optional models of the channel's to have as well. "qwen4-35b-a3b-heretic"
+# is one: a version with its refusals removed, another 54 GB.
+#extra_models = []
+
+# Point "default" at a different model than the channel recommends. The
+# channel sets this, and the value here is its pick as this file was
+# written; left commented, the box follows the channel to its next one.
+#default_model = "qwen4-35b-a3b"
+
+# Address and port llama-swap listens on.
+#listen = "0.0.0.0:8080"
+
+# Require an API key or not.
+#auth = true
+
+# Keep the latest requests and replies, whole, in llama-swap's memory, to
+# read on its Activity page. Useful when trying a model; it also means anyone
+# who can open that page reads what people have said. Gone at a restart.
+#request_captures = false
+
+# Seconds a model stays loaded after its last request (0 = never unload).
+# A model file can set its own with ttl.
+#default_ttl = 600
+
+# Seconds a model may take to load before llama-swap gives up on it.
+#health_timeout = 300
+
+# Where model files are kept. Defaults to 'models' in the service user's home.
+#models_dir = ""
+
+# Follow a different llama-swap release than the channel ("latest" installs
+# the newest once and then leaves it alone). A tag alone is checked against
+# the checksums its release publishes; '@sha256:' and the archive's hash
+# after it holds the box to that one archive. The channel sets this, and the
+# value here is its pick as this file was written.
+#llama_swap_version = "v233@sha256:2382e41ff7ab2de363176bd3a8ff0f71e50e0c3fe3d8c9f334d7e9ac025a569c"
+
+# How other devices reach this box: a host name or an IP. Defaults to the
+# box's host name. Used when gabija prints something for another device.
+#address = ""
+
+# Use a channel directory on disk in place of the one built into gabija, to
+# try recommendations before releasing them or to follow someone else's.
+#channel = ""
+
+# Set to true to install fintan, the household's assistant. It is upgraded
+# with gabija: each release of gabija names the fintan that goes with it.
+#install_fintan = false
+
+# Run a build of fintan of your own in place of the release, by naming the
+# file, such as "/opt/fintan/fintan". Replace the file and apply again to
+# upgrade.
+#fintan_binary = ""
+
+# Set to true to let fintan's personas search the web, through a search
+# service gabija runs on this box for fintan alone. What they search for
+# goes out to search engines from your house's address.
+#searxng = false
+
+# Set to true to let fintan run code for the people you choose, always
+# inside a container and never on the box itself. You choose them on
+# fintan's People page; turning this on gives it to nobody. Their limits
+# can be set under [fintan.containers], below.
+#fintan_containers = false
+
+# --- Rarely changed; used by 'gabija setup' ---
+#service_user = "llama"
+#fintan_user = "fintan"
+#fintan_containers_user = "fintan-containers"
+#searxng_user = "searxng"
+#searxng_port = 8378
+#uma_target_gib = 96
+#boot_params = ["iommu=pt", "amdgpu.gttsize=126976", "ttm.pages_limit=32505856"]
+
+# --- Tables; keep these last, since everything below a [heading] belongs
+# to it. These are examples and not what the box does without them: a box
+# has none of them until it is given one ---
+
+# Give fintan a name of the household's own, so it can be used from a phone
+# or away from home. gabija gets the certificate, keeps the name pointed at
+# the home connection; forwarding its port in the router is yours. The keys the DNS
+# company issues go in /etc/gabija/reach.env, not here: this file can be
+# read by anyone on the box.
+#[reach]
+#name = "box.example.org"
+#dns = "porkbun"
+#domain = "example.org"          # needed only where the name does not show it: box.home.example.org, box.example.co.uk
+#port = 24680                    # optional; gabija picks a high one and keeps it
+#email = "someone@example.org"   # optional; the certificate authority writes here if something is wrong
+
+# fintan's own settings, written in fintan's own names. gabija writes
+# fintan's configuration whole, and what is set here wins over what it
+# works out.
+#[fintan.model]
+#endpoint = "http://halo.internal.example:8080/v1"   # a model server elsewhere
+#api_key_file = "/etc/fintan/halo.key"
+#
+#[fintan.containers]
+#memory = "1g"      # what one container may use
+#kept = "2g"        # what one person may keep
+#at_once = 4        # how many run at once, everyone's together
+#
+#[fintan.server]
+#origin = "https://fintan.example.org"
+#cert = "/etc/fintan/fullchain.pem"
+#key = "/etc/fintan/privkey.pem"

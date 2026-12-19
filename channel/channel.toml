@@ -1,0 +1,25 @@
+# The channel's picks. Every box follows these unless its own
+# /etc/gabija/gabija.toml says otherwise.
+
+# The model clients get when they ask for "default". Changing this is how the
+# recommendation moves to a new model without anyone editing a client.
+default_model = "qwen4-35b-a3b"
+
+# A release of mostlygeek/llama-swap, and after '@sha256:' the hash of its
+# linux_amd64 archive (the line for it in the release's checksums file).
+# Boxes install exactly this archive.
+llama_swap_version = "v233@sha256:2382e41ff7ab2de363176bd3a8ff0f71e50e0c3fe3d8c9f334d7e9ac025a569c"
+
+# What a box with a name of its own runs to get its certificate and to keep
+# the name pointed home. Pinned by digest, like the engines: a box runs
+# exactly these.
+lego_image = "docker.io/goacme/lego:v5.10.2@sha256:d8c8e7e1aa065077f9f8dedbf205219c637d29b727de25baf907eb2d112040f4"
+ddclient_image = "docker.io/linuxserver/ddclient:4.0.0@sha256:ce866e1719c640c3ff64d6db6dadacae225a92b9ea00e4aeeaf0dea07b7efbb9"
+
+# The search service a box may turn on for fintan. Pinned by digest for the
+# same reason.
+searxng_image = "docker.io/searxng/searxng:2026.12.12-24d2ed53d@sha256:3ef88db494711025b27edfc1139f172ac0963b9672d4bd207420d929594146a8"
+
+# What fintan's containers are made from, on a box that turns them on. Pinned
+# by digest for the same reason.
+fintan_containers_image = "docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
