@@ -1,0 +1,46 @@
+# Qwen4 35B-A3B Heretic (refusal-ablated), Q6_K, with vision. About 54 GB on disk.
+
+# Not on a box until it asks: add "qwen4-35b-a3b-heretic" to extra_models.
+optional = true
+
+[[fetch]]
+dir   = "qwen4-35b-a3b-heretic"
+repo  = "synthetic0x/Qwen4-35B-A3B-Heretic-GGUF"
+revision = "92d5a6c6dd014ae2b13dfb5a29a1e192dcf483f5"
+gb    = 54
+files = [
+  "Qwen4-35B-A3B-Heretic-Q6_K.gguf",
+  "mmproj-Qwen4-35B-A3B-Heretic-BF16.gguf",
+  "mtp-Qwen4-35B-A3B-Heretic-Q8_0.gguf",
+  "Qwen4-35B-A3B-Heretic-V2-DenseOnly.gguf",
+]
+
+# The base weights alone still refuse often once thinking is on; the small
+# V2 adapter is what removes that, at the scale and sampling its author
+# evaluated. The cost is more unfinished or looping thinking at high effort.
+# This repo ships the MTP head as its own file, passed as the draft model.
+#
+# Restricted: fintan offers it to the box's operator alone, until the
+# operator offers it to somebody else in the household.
+[[serve]]
+name       = "qwen4-35b-a3b-heretic"
+engine     = "vulkan"
+context    = 1000000
+compact_at = 40
+restricted = true
+command = '''
+llama-server
+-m /models/qwen4-35b-a3b-heretic/Qwen4-35B-A3B-Heretic-Q6_K.gguf
+-md /models/qwen4-35b-a3b-heretic/mtp-Qwen4-35B-A3B-Heretic-Q8_0.gguf
+--lora-scaled /models/qwen4-35b-a3b-heretic/Qwen4-35B-A3B-Heretic-V2-DenseOnly.gguf:1.5
+--mmproj /models/qwen4-35b-a3b-heretic/mmproj-Qwen4-35B-A3B-Heretic-BF16.gguf
+-c ${CONTEXT}
+--cache-type-k q8_0 --cache-type-v q8_0
+-ngl 999 -fa 1
+-sm layer
+--spec-type draft-mtp --spec-draft-n-max 3
+--parallel 1
+--jinja
+--temp 0.7 --top-p 0.85 --top-k 20 --min-p 0.05
+--host 127.0.0.1 --port ${PORT}
+'''

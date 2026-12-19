@@ -1,0 +1,32 @@
+# Models for this box only. Every file in this directory is read; the name
+# of the file is yours to choose. Everything here is commented out, so
+# copying the directory changes nothing until you uncomment a part.
+
+# --- Adjust a recommended model ---
+# Name it and give only what should differ. Without a command, the rest
+# goes on following the channel.
+
+#[[serve]]
+#name    = "qwen4-35b-a3b"
+#context = 131072
+
+# --- A model of your own ---
+# The fetch table downloads from Hugging Face into the models directory;
+# leave it out if the files are already on disk.
+
+#[[fetch]]
+#dir   = "my-model"
+#repo  = "some-owner/Some-Model-GGUF"
+#files = ["*Q4_K_M*.gguf"]
+#
+#[[serve]]
+#name    = "my-model"
+#engine  = "vulkan"
+#context = 32768
+#command = '''
+#llama-server
+#-m /models/my-model/Some-Model-Q4_K_M.gguf
+#-c ${CONTEXT}
+#-ngl 999
+#--host 127.0.0.1 --port ${PORT}
+#'''

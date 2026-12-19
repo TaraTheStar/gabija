@@ -1,0 +1,62 @@
+# Hugo site for the gabija documentation.
+# Local preview:  hugo server --source docs      (from the repo root)
+# Build:          hugo --source docs             (output in docs/public/)
+# Deployed to GitHub Pages by .github/workflows/docs.yml.
+
+baseURL = "https://tarathestar.github.io/gabija/"
+title = "gabija"
+disableKinds = ["taxonomy", "term", "rss", "sitemap"]
+uglyURLs = true
+enableGitInfo = false
+timeZone = "UTC"
+
+[params]
+  description = "Sets up a local-LLM server on an AMD Strix Halo box with one command, and keeps its engines and models up to date with another."
+  repo = "https://github.com/TaraTheStar/gabija"
+
+# Plain code blocks: the shell snippets read better unhighlighted, and
+# Hugo's inline highlight colours ignore the light/dark switch.
+[markup.highlight]
+  codeFences = false
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+# The pages keep no front matter so they stay clean on GitHub. Titles come
+# from each page's first heading (partials/title.html); order comes from here.
+[[menus.main]]
+  name = "Set up a box"
+  pageRef = "/setup"
+  weight = 10
+[[menus.main]]
+  name = "Use it"
+  pageRef = "/use"
+  weight = 20
+[[menus.main]]
+  name = "fintan on the box"
+  pageRef = "/fintan"
+  weight = 30
+[[menus.main]]
+  name = "Make it your own"
+  pageRef = "/own"
+  weight = 40
+[[menus.main]]
+  name = "Remove it"
+  pageRef = "/remove"
+  weight = 50
+
+# The *.md files live in docs/ so they stay readable on GitHub; mount them
+# into Hugo's content tree instead of moving them. _index.md is the home page.
+[[module.mounts]]
+  source = "."
+  target = "content"
+  files = ["/*.md"]
+
+[[module.mounts]]
+  source = "static"
+  target = "static"
+
+[[module.mounts]]
+  source = "layouts"
+  target = "layouts"
