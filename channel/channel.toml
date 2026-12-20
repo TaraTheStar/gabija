@@ -10,6 +10,10 @@ default_model = "qwen4-35b-a3b"
 # Boxes install exactly this archive.
 llama_swap_version = "v233@sha256:2382e41ff7ab2de363176bd3a8ff0f71e50e0c3fe3d8c9f334d7e9ac025a569c"
 
+# A release of TaraTheStar/fintan, pinned the same way: the hash of its
+# linux_amd64 archive. Boxes that install fintan install exactly this one.
+fintan_version = "v1.0.0@sha256:2a62b5d37d18b992c587728a56f24fbc4964c00fe738333947cf7e443ce7abcd"
+
 # What a box with a name of its own runs to get its certificate and to keep
 # the name pointed home. Pinned by digest, like the engines: a box runs
 # exactly these.

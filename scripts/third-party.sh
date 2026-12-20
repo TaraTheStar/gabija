@@ -48,5 +48,5 @@ else
   echo "Build with a Go that carries its licence, such as the one from go.dev." >&2
   exit 1
 fi
-modules=$(go list -deps -f '{{with .Module}}{{if not .Main}}{{.Path}} {{.Version}} {{.Dir}}{{end}}{{end}}' ./cmd/gabija | sort -u)
+modules=$(go list -deps -f '{{with .Module}}{{if not .Main}}{{.Path}} {{.Version}} {{.Dir}}{{end}}{{end}}' ./cmd/gabija | LC_ALL=C sort -u)
 echo "$modules" | while read -r path version dir; do entry "$path $version" "$dir"; done
