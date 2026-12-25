@@ -41,7 +41,7 @@ in `/etc/gabija/gabija.toml` to a name or IP that works and run it again.
 ## Long conversations
 
 The recommended model runs with a context of 1,000,000 tokens, and ensō and
-fintan condense a conversation when it reaches 400,000. Both figures come with
+fintan condense a conversation when it reaches 200,000. Both figures come with
 the model, and can be [changed for your box](own.md#change-one-thing-about-a-recommended-model).
 
 A model that has gone ten minutes without a request is unloaded. The next

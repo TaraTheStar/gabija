@@ -26,7 +26,7 @@ files = [
 name       = "qwen4-35b-a3b-heretic"
 engine     = "vulkan"
 context    = 1000000
-compact_at = 40
+compact_at = 20
 restricted = true
 command = '''
 llama-server

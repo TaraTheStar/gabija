@@ -20,9 +20,10 @@ name       = "qwen4-35b-a3b"
 engine     = "vulkan"
 # A little under the 1,048,576 the model was trained for.
 context    = 1000000
-# Condensed at 400,000 tokens: the box reads a long conversation again from
-# the start whenever the model was unloaded in between, which takes minutes.
-compact_at = 40
+# Condensed at 200,000 tokens: the box reads a long conversation again from
+# the start whenever the model was unloaded in between, more slowly the longer
+# it is, and that has to end before fintan stops waiting for an answer.
+compact_at = 20
 command = '''
 llama-server
 -m /models/qwen4-35b-a3b/UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf
