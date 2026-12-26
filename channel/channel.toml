@@ -12,7 +12,7 @@ llama_swap_version = "v233@sha256:2382e41ff7ab2de363176bd3a8ff0f71e50e0c3fe3d8c9
 
 # A release of TaraTheStar/fintan, pinned the same way: the hash of its
 # linux_amd64 archive. Boxes that install fintan install exactly this one.
-fintan_version = "v1.6.0@sha256:f2e6a2f9e2c06e99eb530668dbb0df5ebe4b5f0665a8c97bc1ebbc1661734357"
+fintan_version = "v1.7.0@sha256:23008ce6b09fc11ca5ade7be837ff3adfe97eebb7c0137f31389037e293aa2ac"
 
 # What a box with a name of its own runs to get its certificate and to keep
 # the name pointed home. Pinned by digest, like the engines: a box runs
