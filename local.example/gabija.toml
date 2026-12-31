@@ -45,7 +45,7 @@
 # the checksums its release publishes; '@sha256:' and the archive's hash
 # after it holds the box to that one archive. The channel sets this, and the
 # value here is its pick as this file was written.
-#llama_swap_version = "v233@sha256:2382e41ff7ab2de363176bd3a8ff0f71e50e0c3fe3d8c9f334d7e9ac025a569c"
+#llama_swap_version = "v287@sha256:925c5e968328aecf528eaf6a418e928119f6e821b709b328f953d1896dc325ac"
 
 # How other devices reach this box: a host name or an IP. Defaults to the
 # box's host name. Used when gabija prints something for another device.

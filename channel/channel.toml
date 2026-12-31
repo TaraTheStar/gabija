@@ -8,7 +8,7 @@ default_model = "qwen4-35b-a3b"
 # A release of mostlygeek/llama-swap, and after '@sha256:' the hash of its
 # linux_amd64 archive (the line for it in the release's checksums file).
 # Boxes install exactly this archive.
-llama_swap_version = "v233@sha256:2382e41ff7ab2de363176bd3a8ff0f71e50e0c3fe3d8c9f334d7e9ac025a569c"
+llama_swap_version = "v287@sha256:925c5e968328aecf528eaf6a418e928119f6e821b709b328f953d1896dc325ac"
 
 # A release of TaraTheStar/fintan, pinned the same way: the hash of its
 # linux_amd64 archive. Boxes that install fintan install exactly this one.
@@ -17,13 +17,13 @@ fintan_version = "v1.8.0@sha256:ccd9aedaa2fec80d9b6a629c0b8684e77a37c92169d35c95
 # What a box with a name of its own runs to get its certificate and to keep
 # the name pointed home. Pinned by digest, like the engines: a box runs
 # exactly these.
-lego_image = "docker.io/goacme/lego:v5.10.2@sha256:d8c8e7e1aa065077f9f8dedbf205219c637d29b727de25baf907eb2d112040f4"
+lego_image = "docker.io/goacme/lego:v5.10.3@sha256:0fa29493509862be957ae838f71b1694dc62f57bd39deedad339b9d62d43bbf3"
 ddclient_image = "docker.io/linuxserver/ddclient:4.0.0@sha256:ce866e1719c640c3ff64d6db6dadacae225a92b9ea00e4aeeaf0dea07b7efbb9"
 
 # The search service a box may turn on for fintan. Pinned by digest for the
 # same reason.
-searxng_image = "docker.io/searxng/searxng:2026.12.12-24d2ed53d@sha256:3ef88db494711025b27edfc1139f172ac0963b9672d4bd207420d929594146a8"
+searxng_image = "docker.io/searxng/searxng:2026.12.29-66aa12c6f@sha256:98cd9865379b7e9140baffe5f2f6682a707ace5360c1f8dc4b47ae94f3790fa8"
 
 # What fintan's containers are made from, on a box that turns them on. Pinned
 # by digest for the same reason.
-fintan_containers_image = "docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+fintan_containers_image = "docker.io/library/alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e"
