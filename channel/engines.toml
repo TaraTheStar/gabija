@@ -11,7 +11,7 @@
 # on the build that was tested.
 
 [vulkan]
-image = "docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv@sha256:6d0afe3487f281328c2dee1364eca1a70deae46adf31baf6e99ad273b12eaf5d"
+image = "docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv@sha256:20771e31eb4df632ef860df3e25e1d3a9e318578558db86d9bfc2e1e9a54a33c"
 
 [rocm]
 image = "docker.io/kyuz0/amd-strix-halo-toolboxes:rocm-7.2.3@sha256:643a71886e972a3241febd6f5385460a2f52108f37efb92b35dc4b97b0e6f26a"
